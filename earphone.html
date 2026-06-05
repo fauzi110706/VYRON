@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBER AUDIO LABS | VYRON X-1</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        :root {
+            --neon-blue: #00f3ff;
+            --neon-purple: #bd00ff;
+            --neon-red: #ff003c;
+            --dark-bg: #030305;
+            --glass-card: rgba(10, 10, 16, 0.6);
+            --glass-border: rgba(255, 255, 255, 0.05);
+            --text-main: #f5f5f7;
+            --text-muted: #8e8e93;
+            --font-display: 'Orbitron', sans-serif;
+            --font-sans: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 85% 15%, rgba(0, 243, 255, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 15% 75%, rgba(189, 0, 255, 0.06) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(255, 0, 60, 0.03) 0%, transparent 60%);
+        }
+
+        /* --- PREUSER REUSABLE STYLING COMPONENT INFRASTRUCTURE --- */
+        .glass-panel {
+            background: var(--glass-card);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .section-container {
+            padding: 140px 6%;
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+
+        .section-headline-block {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: linear-gradient(180deg, #ffffff 30%, #a1a1a6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .btn {
+            padding: 1.1rem 2.6rem;
+            font-family: var(--font-display);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-primary {
+            background: transparent;
+            color: var(--neon-blue);
+            border: 1px solid var(--neon-blue);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.2), inset 0 0 10px rgba(0, 243, 255, 0.1);
+        }
+
+        .btn-primary:hover {
+            background: var(--neon-blue);
+            color: var(--dark-bg);
+            box-shadow: 0 0 35px var(--neon-blue);
+            transform: translateY(-3px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--neon-purple);
+            color: var(--neon-purple);
+            box-shadow: 0 0 25px rgba(189, 0, 255, 0.3);
+            transform: translateY(-3px);
+        }
+
+        /* --- STICKY NAVIGATION --- */
+        header {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            z-index: 1000;
+            background: rgba(3, 3, 5, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+        }
+
+        .nav-inner {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 1.3rem 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            text-decoration: none;
+            color: #fff;
+        }
+        .nav-logo span { color: var(--neon-red); }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+            text-transform: uppercase;
+        }
+
+        .nav-links a:hover {
+            color: var(--neon-blue);
+            text-shadow: 0 0 8px var(--neon-blue);
+        }
+
+        /* --- HERO VIEWPORT SECTION --- */
+        #hero-viewport {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding-top: 100px;
+            overflow: hidden;
+        }
+
+        .ambient-particles-layer {
+            position: absolute;
+            inset: 0; z-index: 1;
+            pointer-events: none;
+        }
+
+        .hero-two-column-layout {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 4rem;
+            align-items: center;
+            z-index: 2;
+            width: 100%;
+        }
+
+        .hero-copy-deck h1 {
+            font-family: var(--font-display);
+            font-size: 4.8rem;
+            font-weight: 900;
+            line-height: 1.05;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, #ffffff 40%, var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-copy-deck h2 {
+            font-family: var(--font-sans);
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: var(--neon-blue);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-copy-deck .hero-description {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 3.5rem;
+            max-width: 600px;
+        }
+
+        .hero-cta-row {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 5rem;
+        }
+
+        /* Hero Inline Specifications Metric Belt */
+        .hero-inline-specs-belt {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 2.5rem;
+        }
+
+        .inline-spec-node h4 {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            color: #fff;
+            margin-bottom: 4px;
+        }
+
+        .inline-spec-node span {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Floating 3D Composite Graphic Render Zone */
+        .hardware-render-matrix {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .hardware-render-matrix::after {
+            content: '';
+            position: absolute;
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(0, 243, 255, 0.15) 0%, rgba(189, 0, 255, 0.1) 50%, transparent 70%);
+            filter: blur(50px);
+            z-index: -1;
+        }
+
+        .tws-isometric-mockup {
+            width: 100%;
+            max-width: 440px;
+            aspect-ratio: 1;
+            background: radial-gradient(circle at 50% 30%, #161626 0%, #090912 70%);
+            border: 2px solid rgba(255, 255, 255, 0.04);
+            border-radius: 50%;
+            position: relative;
+            box-shadow: 0 50px 100px rgba(0,0,0,0.8), inset 0 0 40px rgba(0, 243, 255, 0.1);
+            animation: hardwareLevitation 6s ease-in-out infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Abstract internal core earbud layout visualization */
+        .tws-isometric-mockup .internal-earbud-graphic {
+            width: 55%; height: 55%;
+            background: url('https://images.unsplash.com/photo-1590658268037-6bf12165a8df?q=80&w=600&auto=format&fit=crop') center/cover;
+            border-radius: 30px;
+            box-shadow: 0 0 40px rgba(189, 0, 255, 0.4);
+            border: 2px solid var(--neon-purple);
+            position: relative;
+        }
+
+        .tws-isometric-mockup .internal-earbud-graphic::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(45deg, rgba(0, 243, 255, 0.3), transparent);
+            mix-blend-mode: overlay;
+        }
+
+        /* --- PREMIUM FEATURES MATRIX --- */
+        .features-matrix-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+        }
+
+        .feature-card-node {
+            padding: 4rem 2.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card-node::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; width: 4px; height: 100%;
+            background: transparent;
+            transition: all 0.3s;
+        }
+
+        /* Alternating futuristic neon card indicators */
+        .feature-card-node:nth-child(3n+1):hover::after { background: var(--neon-blue); box-shadow: 0 0 15px var(--neon-blue); }
+        .feature-card-node:nth-child(3n+2):hover::after { background: var(--neon-purple); box-shadow: 0 0 15px var(--neon-purple); }
+        .feature-card-node:nth-child(3n+3):hover::after { background: var(--neon-red); box-shadow: 0 0 15px var(--neon-red); }
+
+        .feature-card-node:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255,255,255,0.1);
+            background: rgba(15, 15, 26, 0.7);
+        }
+
+        .feature-card-icon {
+            margin-bottom: 2rem;
+            display: inline-flex;
+            width: 50px; height: 50px;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .feature-card-node:nth-child(3n+1) .feature-card-icon { color: var(--neon-blue); }
+        .feature-card-node:nth-child(3n+2) .feature-card-icon { color: var(--neon-purple); }
+        .feature-card-node:nth-child(3n+3) .feature-card-icon { color: var(--neon-red); }
+
+        .feature-card-node h3 {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .feature-card-node p {
+            color: var(--text-muted);
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+
+        /* --- AUDIO EXPERIENCE VISUALIZATION --- */
+        #audio-experience-module {
+            background: linear-gradient(180deg, transparent, #090911 50%, transparent);
+        }
+
+        .audio-visualization-split {
+            display: grid;
+            grid-template-columns: 0.95fr 1.05fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        /* Live animated layout columns equalizers mapping */
+        .equalizer-matrix-container {
+            height: 280px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 12px;
+            padding: 3rem;
+            background: rgba(5, 5, 10, 0.6);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .equalizer-bar-node {
+            width: 14px;
+            height: 20%;
+            border-radius: 8px;
+            background: linear-gradient(to top, var(--neon-purple), var(--neon-blue));
+            animation: waveformHone 1.2s ease-in-out infinite alternate;
+        }
+
+        /* Individual equalizer node animation intervals */
+        .equalizer-bar-node:nth-child(2) { animation-delay: 0.15s; background: linear-gradient(to top, var(--neon-blue), var(--neon-purple)); }
+        .equalizer-bar-node:nth-child(3) { animation-delay: 0.4s; background: linear-gradient(to top, var(--neon-red), var(--neon-blue)); }
+        .equalizer-bar-node:nth-child(4) { animation-delay: 0.25s; }
+        .equalizer-bar-node:nth-child(5) { animation-delay: 0.6s; background: linear-gradient(to top, var(--neon-purple), var(--neon-red)); }
+        .equalizer-bar-node:nth-child(6) { animation-delay: 0.1s; }
+        .equalizer-bar-node:nth-child(7) { animation-delay: 0.45s; }
+
+        .audio-metrics-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            margin-top: 3.5rem;
+        }
+
+        .audio-metric-item h4 {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            text-transform: uppercase;
+            color: #fff;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .audio-metric-item:nth-child(1) h4 { color: var(--neon-blue); }
+        .audio-metric-item:nth-child(2) h4 { color: var(--neon-purple); }
+        .audio-metric-item:nth-child(3) h4 { color: var(--neon-red); }
+
+        .audio-metric-item p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* --- PRODUCT ASYMMETRIC GRID GALLERY SHOWCASE --- */
+        .showcase-asymmetric-matrix {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 1.5rem;
+        }
+
+        .showcase-grid-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            aspect-ratio: 1;
+            grid-column: span 2;
+            border: 1px solid rgba(255,255,255,0.03);
+        }
+
+        .showcase-grid-item:nth-child(4), .showcase-grid-item:nth-child(5) {
+            grid-column: span 3;
+            aspect-ratio: 16/10;
+        }
+
+        .showcase-grid-item img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .showcase-meta-scrim {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(3,3,5,0.95) 0%, rgba(3,3,5,0.2) 60%, transparent);
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            opacity: 0.9;
+            transition: opacity 0.4s;
+        }
+
+        .showcase-meta-scrim h4 {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .showcase-meta-scrim p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .showcase-grid-item:hover img { transform: scale(1.06); }
+        .showcase-grid-item:hover .showcase-meta-scrim { opacity: 1; }
+
+        /* --- OPERATOR VALIDATION REVIEWS --- */
+        .testimonials-grid-system {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .review-card-panel {
+            padding: 3.5rem 2.5rem;
+        }
+
+        .review-rating-stars {
+            color: #ffb400;
+            display: flex;
+            gap: 4px;
+            margin-bottom: 1.5rem;
+        }
+
+        .review-quote-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #d1d1d6;
+            margin-bottom: 2.5rem;
+            font-style: italic;
+        }
+
+        .operator-identity-row {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .operator-avatar-stub {
+            width: 46px; height: 46px;
+            border-radius: 50%;
+            background: #141424;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-family: var(--font-display);
+            font-size: 0.9rem;
+            border: 1px solid var(--neon-blue);
+        }
+        .review-card-panel:nth-child(2) .operator-avatar-stub { border-color: var(--neon-purple); }
+        .review-card-panel:nth-child(3) .operator-avatar-stub { border-color: var(--neon-red); }
+
+        .operator-info-specs h5 {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            text-transform: uppercase;
+        }
+
+        .operator-info-specs span {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* --- CALL TO ACTION --- */
+        .conversion-wrapper-zone {
+            padding-bottom: 180px;
+        }
+
+        .cta-glowing-banner {
+            width: 100%;
+            padding: 7rem 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0, 243, 255, 0.15);
+            background: linear-gradient(135deg, rgba(10,10,20,0.8) 0%, rgba(3,3,5,0.98) 100%);
+        }
+
+        .cta-glowing-banner h2 {
+            font-family: var(--font-display);
+            font-size: 3.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-glowing-banner p {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            max-width: 650px;
+            margin: 0 auto 3.5rem auto;
+            line-height: 1.6;
+        }
+
+        /* --- CORPORATE DIRECTORY FOOTER --- */
+        footer {
+            background: #010102;
+            border-top: 1px solid rgba(255, 255, 255, 0.02);
+            padding: 6rem 6% 3rem 6%;
+        }
+
+        .footer-columns-grid {
+            max-width: 1440px;
+            margin: 0 auto 5rem auto;
+            display: grid;
+            grid-template-columns: 1.4fr repeat(4, 1fr);
+            gap: 3rem;
+        }
+
+        .footer-brand-summary h3 {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            margin-bottom: 1.2rem;
+            letter-spacing: 2px;
+        }
+        .footer-brand-summary h3 span { color: var(--neon-red); }
+
+        .footer-brand-summary p {
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        .footer-social-row {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .footer-social-row a {
+            width: 38px; height: 38px;
+            border-radius: 6px;
+            background: rgba(255,255,255,0.01);
+            border: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            transition: all 0.3s;
+        }
+
+        .footer-social-row a:hover {
+            color: var(--neon-blue);
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 12px rgba(0, 243, 255, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .footer-links-column h4 {
+            font-family: var(--font-display);
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1.5rem;
+            color: #fff;
+        }
+
+        .footer-links-column ul {
+            list-style: none;
+        }
+
+        .footer-links-column ul li {
+            margin-bottom: 0.9rem;
+        }
+
+        .footer-links-column ul li a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.2s;
+            font-size: 0.9rem;
+        }
+
+        .footer-links-column ul li a:hover {
+            color: var(--text-main);
+        }
+
+        .footer-baseline-bar {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding-top: 2.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.02);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* --- TECHNICAL KEYFRAMES --- */
+        @keyframes hardwareLevitation {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(2deg); }
+        }
+
+        @keyframes waveformHone {
+            0% { height: 15%; }
+            100% { height: 100%; }
+        }
+
+        @keyframes microParticleAscent {
+            0% { transform: translateY(105vh) translateX(0); opacity: 0; }
+            30% { opacity: 0.4; }
+            70% { opacity: 0.4; }
+            100% { transform: translateY(-5vh) translateX(30px); opacity: 0; }
+        }
+
+        /* --- RESPONSIVE ADAPTATION LAYOUT --- */
+        @media (max-width: 1200px) {
+            .hero-copy-deck h1 { font-size: 3.8rem; }
+            .features-matrix-grid { grid-template-columns: repeat(2, 1fr); }
+            .showcase-asymmetric-matrix { grid-template-columns: repeat(4, 1fr); }
+            .showcase-grid-item, .showcase-grid-item:nth-child(4), .showcase-grid-item:nth-child(5) { grid-column: span 2; aspect-ratio: 1; }
+            .testimonials-grid-system { grid-template-columns: 1fr; }
+            .footer-columns-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        @media (max-width: 992px) {
+            .hero-two-column-layout, .audio-visualization-split { grid-template-columns: 1fr; text-align: center; }
+            .hardware-render-matrix { order: -1; margin-bottom: 4rem; }
+            .hero-copy-deck .hero-description { margin: 0 auto 3.5rem auto; }
+            .hero-cta-row { justify-content: center; }
+            .hero-inline-specs-belt { max-width: 600px; margin: 0 auto; }
+            .nav-links { display: none; }
+        }
+
+        @media (max-width: 768px) {
+            .hero-copy-deck h1 { font-size: 2.8rem; }
+            .features-matrix-grid, .showcase-asymmetric-matrix, .footer-columns-grid { grid-template-columns: 1fr; }
+            .showcase-grid-item, .showcase-grid-item:nth-child(4), .showcase-grid-item:nth-child(5) { grid-column: span 1; }
+            .hero-inline-specs-belt { grid-template-columns: 1fr; gap: 1.5rem; }
+            .hero-cta-row { flex-direction: column; }
+            .btn { width: 100%; justify-content: center; }
+            .cta-glowing-banner h2 { font-size: 2.4rem; }
+            .footer-baseline-bar { flex-direction: column; gap: 1.2rem; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-inner">
+            <a href="#" class="nav-logo">VY<span>RON</span></a>
+            <ul class="nav-links">
+                <li><a href="Home.html">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#audio-experience">Acoustics</a></li>
+                <li><a href="#showcase">Chassis</a></li>
+                <li><a href="#reviews">Validation</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section id="hero-viewport">
+        <div class="ambient-particles-layer" id="ambient-particle-host"></div>
+        <div class="section-container" style="width: 100%;">
+            <div class="hero-two-column-layout">
+                
+                <div class="hero-copy-deck">
+                    <h1>Hear Every<br>Detail</h1>
+                    <h2>Next-Gen Audio Hardware Pipeline</h2>
+                    <p class="hero-description">Experience crystal-clear sound, immersive hybrid bass matrix arrays, and adaptive active noise cancellation built directly into a hyper-stabilized architectural wireless chassis.</p>
+                    
+                    <div class="hero-cta-row">
+                        <a href="#cta-conversion" class="btn btn-primary">Buy Now <i data-lucide="shopping-bag"></i></a>
+                        <a href="#features" class="btn btn-secondary">Explore Features</a>
+                    </div>
+
+                    <div class="hero-inline-specs-belt">
+                        <div class="inline-spec-node">
+                            <h4>48 dB</h4><span>Hybrid ANC Matrix</span>
+                        </div>
+                        <div class="inline-spec-node">
+                            <h4>40 Hours</h4><span>Total Battery Lifecycle</span>
+                        </div>
+                        <div class="inline-spec-node">
+                            <h4>20ms</h4><span>Ultra-Low Gaming Latency</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hardware-render-matrix">
+                    <div class="tws-isometric-mockup">
+                        <div class="internal-earbud-graphic"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="section-container">
+        <div class="section-headline-block">
+            <h2 class="section-title">Forged for Sonic Dominance</h2>
+            <p class="section-subtitle">Engineered with low-latency execution matrices and dynamic mechanical drivers to secure an uninterrupted sound stage layout.</p>
+        </div>
+        
+        <div class="features-matrix-grid">
+            
+            <div class="feature-card-node glass-panel">
+                <div class="feature-card-icon"><i data-lucide="shield-alert"></i></div>
+                <h3>Active Noise Cancellation</h3>
+                <p>Intelligent inverse acoustic waves block out external ambient sound frequencies up to 48dB with structural fidelity tracking models.</p>
+            </div>
+
+            <div class="feature-card-node glass-panel">
+                <div class="feature-card-icon"><i data-lucide="gamepad-2"></i></div>
+                <h3>Ultra-Low Latency</h3>
+                <p>Activate high-speed processing streams to minimize transmission delays down to 20ms during complex gaming deployments.</p>
+            </div>
+
+            <div class="feature-card-node glass-panel">
+                <div class="feature-card-icon"><i data-lucide="mic"></i></div>
+                <h3>Crystal Clear Calls</h3>
+                <p>Six beamforming directional vocal capture nodes process targeted isolation paths to filter vocal frequencies effortlessly.</p>
+            </div>
+
+            <div class="feature-card-node glass-panel">
+                <div class="feature-card-icon"><i data-lucide="battery-charging"></i></div>
+                <h3>40-Hour Stamina</h3>
+                <p>High density optimization cells provide ten hours of playback safely out of the cradle with thirty additional reserve hours inside.</p>
+            </div>
+
+            <div class="feature-card-node glass-panel">
+                <div class="feature-card-icon"><i data-lucide="waveform"></i></div>
+                <h3>Hi-Res Audio Tech</h3>
+                <p>Custom 11mm multi-layered drivers reproduce expansive tracking ranges preserving deep high-resolution frequencies natively.</p>
+            </div>
+
+            <div class="feature-card-node glass-panel">
+                <div class="feature-card-icon"><i data-lucide="droplet"></i></div>
+                <h3>Water Resistant Design</h3>
+                <p>Certified structural sealing wraps protect interior functional pathways from liquid splashes or sweat entry vectors cleanly.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="audio-experience" class="audio-experience-module section-container">
+        <div class="audio-visualization-split">
+            
+            <div class="equalizer-matrix-container">
+                <div class="equalizer-bar-node" style="animation-duration: 0.8s;"></div>
+                <div class="equalizer-bar-node" style="animation-duration: 1.4s;"></div>
+                <div class="equalizer-bar-node" style="animation-duration: 1.1s;"></div>
+                <div class="equalizer-bar-node" style="animation-duration: 0.7s;"></div>
+                <div class="equalizer-bar-node" style="animation-duration: 1.5s;"></div>
+                <div class="equalizer-bar-node" style="animation-duration: 1.0s;"></div>
+                <div class="equalizer-bar-node" style="animation-duration: 1.3s;"></div>
+            </div>
+
+            <div>
+                <h2 class="section-title" style="text-align: left; margin-bottom: 1.5rem;">Sound That Surrounds You</h2>
+                <p style="color: var(--text-muted); font-size: 1.15rem; line-height: 1.7;">Step inside fully dimensional auditory frameworks. Our embedded spatial translation engines adjust positional audio signals perfectly to give gaming and mixing environments an absolute tracking structure.</p>
+                
+                <div class="audio-metrics-grid">
+                    <div class="audio-metric-item">
+                        <h4><i data-lucide="radio"></i> Deep Hybrid Bass</h4>
+                        <p>Resonant baseline sub-frequencies react natively without generating operational distortions over high gain output maps.</p>
+                    </div>
+                    <div class="audio-metric-item">
+                        <h4><i data-lucide="music-4"></i> Clear Mid Vocals</h4>
+                        <p>Isolated acoustic dynamic tuners keep midrange dialogue clear even through heavily saturated media channels.</p>
+                    </div>
+                    <div class="audio-metric-item">
+                        <h4><i data-lucide="compass"></i> 360° Spatial Audio</h4>
+                        <p>Integrated processing mapping calculates orientation data instantly to project clear audio directions across coordinate fields.</p>
+                    </div>
+                    <div class="audio-metric-item">
+                        <h4><i data-lucide="swords"></i> Immersive Gaming Sound</h4>
+                        <p>Engineered explicitly to trace target footprints and directional blast indicators instantly during intense digital tournaments.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="showcase" class="section-container">
+        <div class="section-headline-block">
+            <h2 class="section-title">Chassis Architecture Arrays</h2>
+            <p class="section-subtitle">Examine the high-precision structural boundaries of the VYRON configuration framework.</p>
+        </div>
+
+        <div class="showcase-asymmetric-matrix">
+            
+            <div class="showcase-grid-item">
+                <img src="https://images.unsplash.com/photo-1608156639585-b3a032ef9689?q=80&w=600&auto=format&fit=crop" alt="Front Chassis Perspective">
+                <div class="showcase-meta-scrim">
+                    <h4>Front Bezel Minimal</h4>
+                    <p>Clean structural boundaries keeping external geometric profiles compact.</p>
+                </div>
+            </div>
+
+            <div class="showcase-grid-item">
+                <img src="https://images.unsplash.com/photo-1627989580309-bfaf3e58af6f?q=80&w=600&auto=format&fit=crop" alt="Charging Case Induction Layout">
+                <div class="showcase-meta-scrim">
+                    <h4>Induction Cradle System</h4>
+                    <p>Magnetic locking dock matrices reenergize cell clusters rapidly.</p>
+                </div>
+            </div>
+
+            <div class="showcase-grid-item">
+                <img src="https://images.unsplash.com/photo-1572569511254-d8f925fe7cbb?q=80&w=600&auto=format&fit=crop" alt="Earbuds Close-up Macro Core">
+                <div class="showcase-meta-scrim">
+                    <h4>Macro Driver Alignment</h4>
+                    <p>Revealing acoustic driver component arrangements directly.</p>
+                </div>
+            </div>
+
+            <div class="showcase-grid-item">
+                <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?q=80&w=800&auto=format&fit=crop" alt="In-Ear Ergonomic Tracking Profile">
+                <div class="showcase-meta-scrim">
+                    <h4>Ergonomic In-Ear Form</h4>
+                    <p>Calibrated weight parameters secure continuous contact balance smoothly.</p>
+                </div>
+            </div>
+
+            <div class="showcase-grid-item">
+                <img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?q=80&w=800&auto=format&fit=crop" alt="RGB Lighting Integration">
+                <div class="showcase-meta-scrim">
+                    <h4>RGB Diagnostic Lighting</h4>
+                    <p>Customizable accent parameters outline hardware operational profiles.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="reviews" class="section-container">
+        <div class="section-headline-block">
+            <h2 class="section-title">Verified by Tech Operators</h2>
+            <p class="section-subtitle">See how international esports competitors and studio engineers evaluate our sound systems.</p>
+        </div>
+
+        <div class="testimonials-grid-system">
+            
+            <div class="review-card-panel glass-panel">
+                <div class="review-rating-stars"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
+                <p class="review-quote-text">"Tracking spatial acoustic loops in tournament situations feels direct. The 20ms stream mode removed all localized frame audio syncing offsets completely."</p>
+                <div class="operator-identity-row">
+                    <div class="operator-avatar-stub">K</div>
+                    <div class="operator-info-specs"><h5>Kai "Viper" Tanaka</h5><span>Professional Apex Operator</span></div>
+                </div>
+            </div>
+
+            <div class="review-card-panel glass-panel">
+                <div class="review-rating-stars"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
+                <p class="review-quote-text">"The noise cancellation profile isolates room ventilation hums exceptionally well. Tracking linear dialogue signals happens cleanly without artificial filters."</p>
+                <div class="operator-identity-row">
+                    <div class="operator-avatar-stub">M</div>
+                    <div class="operator-info-specs"><h5>Marcus Vance</h5><span>Spatial Mix Engineer</span></div>
+                </div>
+            </div>
+
+            <div class="review-card-panel glass-panel">
+                <div class="review-rating-stars"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
+                <p class="review-quote-text">"Battery cycling performance matches documented benchmarks exactly. Charging transitions update quickly over induction stations."</p>
+                <div class="operator-identity-row">
+                    <div class="operator-avatar-stub">R</div>
+                    <div class="operator-info-specs"><h5>Rhea Cross</h5><span>Hardware System Analyst</span></div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="cta-conversion" class="section-container conversion-wrapper_zone">
+        <div class="cta-glowing-banner glass-panel">
+            <h2>Upgrade Your Listening Experience</h2>
+            <p>Deploy pristine spatial performance pipelines to your local workstation node setup. Secure your VYRON X-1 system configurations immediately.</p>
+            <button class="btn btn-primary" onclick="alert('Accessing localized order processing nodes securely...')">Get Yours Today <i data-lucide="shield-check"></i></button>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-columns-grid">
+            <div class="footer-brand-summary">
+                <h3>VY<span>RON</span></h3>
+                <p>Architecting fine structural computing and sound capture arrays to advance audio interaction properties universally across public arrays.</p>
+                <div class="footer-social-row">
+                    <a href="#"><i data-lucide="twitch"></i></a>
+                    <a href="#"><i data-lucide="youtube"></i></a>
+                    <a href="#"><i data-lucide="twitter"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-links-column">
+                <h4>Products</h4>
+                <ul>
+                    <li><a href="#">VYRON Core Base</a></li>
+                    <li><a href="#">X-1 Pro System</a></li>
+                    <li><a href="#">Induction Cradle Blocks</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links-column">
+                <h4>Support Hub</h4>
+                <ul>
+                    <li><a href="#">Firmware Matrix Sets</a></li>
+                    <li><a href="#">Acoustic Profile Guides</a></li>
+                    <li><a href="#">Warranty Registries</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links-column">
+                <h4>Community</h4>
+                <ul>
+                    <li><a href="#">Esports Operations Guild</a></li>
+                    <li><a href="#">Developer Core Portal</a></li>
+                    <li><a href="#">Beta System Pipelines</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links-column">
+                <h4>Contact Node</h4>
+                <ul>
+                    <li><a href="#">Corporate Logistics HQ</a></li>
+                    <li><a href="#">Acoustics Engineering Dept</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-baseline-bar">
+            <p>&copy; 2026 CYBER AUDIO LABS Systems Corp. All geometric sound properties secured.</p>
+            <p>Data Tunnel Status: Encrypted Client Node Connection</p>
+        </div>
+    </footer>
+
+    <script>
+        // Initiate Lucide UI Vector Icon Objects
+        lucide.createIcons();
+
+        // Dynamically instantiate ambient floating micro particle structures
+        const ambientHostNode = document.getElementById('ambient-particle-host');
+        const processingLimitCount = 20;
+
+        for (let counter = 0; counter < processingLimitCount; counter++) {
+            const particleInstance = document.createElement('div');
+            particleInstance.style.position = 'absolute';
+            particleInstance.style.borderRadius = '50%';
+            particleInstance.style.pointerEvents = 'none';
+            particleInstance.style.opacity = '0.3';
+            particleInstance.style.filter = 'blur(0.5px)';
+            
+            const dimensionsScalar = Math.random() * 4 + 2;
+            particleInstance.style.width = `${dimensionsScalar}px`;
+            particleInstance.style.height = `${dimensionsScalar}px`;
+            
+            particleInstance.style.left = `${Math.random() * 100}%`;
+            particleInstance.style.top = `${Math.random() * 100}%`;
+            
+            particleInstance.style.animation = `microParticleAscent ${Math.random() * 11 + 6}s infinite linear`;
+            particleInstance.style.animationDelay = `${Math.random() * 4}s`;
+            
+            // Randomly allocate cyberpunk primary theme color maps to particle strings
+            const selectionWeightFactor = Math.random();
+            if (selectionWeightFactor < 0.33) {
+                particleInstance.style.background = 'var(--neon-blue)';
+            } else if (selectionWeightFactor < 0.66) {
+                particleInstance.style.background = 'var(--neon-purple)';
+            } else {
+                particleInstance.style.background = 'var(--neon-red)';
+            }
+            
+            ambientHostNode.appendChild(particleInstance);
+        }
+    </script>
+</body>
+</html>
